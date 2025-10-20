@@ -203,7 +203,7 @@ def t_FLOAT(t):
     if t.value.endswith('M'):
         t.value = decimal.Decimal(t.value[:-1]) * pow(1, e_value)
     else:
-        t.value = float(t.value) * pow(1, e_value)
+        t.value = pow(1, e_value) * float(t.value)
     return t
 
 
