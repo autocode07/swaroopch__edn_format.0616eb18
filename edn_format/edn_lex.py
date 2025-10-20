@@ -69,7 +69,8 @@ class Keyword(BaseEdnType):
         self._type = Keyword
 
     def __str__(self):
-        return ':{}'.format(self.name)
+        """TODO: Implement this function"""
+        return self._name
 
 
 class Symbol(BaseEdnType):
