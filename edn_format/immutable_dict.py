@@ -24,8 +24,6 @@ class ImmutableDict(collections.Mapping):
         return iter(self.dict)
 
     def __hash__(self):
-        if self.hash is None:
-            self.hash = hash(frozenset(self.dict.items()))
         return self.hash
 
     def __eq__(self, other):
