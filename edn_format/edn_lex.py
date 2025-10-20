@@ -30,7 +30,44 @@ ESCAPE_SEQUENCE_RE = re.compile(r'''
 
 def decode_escapes(s):
     def decode_match(match):
-        return codecs.decode(match.group(0), 'unicode-escape')
+        """TODO: Implement this function"""
+        escape_seq = match.group(0)
+    
+        if escape_seq.startswith('\\U'):
+            # 8-digit hex Unicode escape
+            hex_digits = escape_seq[2:]
+            return chr(int(hex_digits, 16))
+        elif escape_seq.startswith('\\u'):
+            # 4-digit hex Unicode escape
+            hex_digits = escape_seq[2:]
+            return chr(int(hex_digits, 16))
+        elif escape_seq.startswith('\\x'):
+            # 2-digit hex escape
+            hex_digits = escape_seq[2:]
+            return chr(int(hex_digits, 16))
+        elif escape_seq.startswith('\\N{'):
+            # Unicode character by name
+            return codecs.decode(escape_seq, 'unicode_escape')
+        elif escape_seq[1:].isdigit() or (len(escape_seq) > 2 and all(c in '01234567' for c in escape_seq[1:])):
+            # Octal escape
+            octal_digits = escape_seq[1:]
+            return chr(int(octal_digits, 8))
+        else:
+            # Single-character escapes
+            escape_char = escape_seq[1]
+            escape_map = {
+                '\\': '\\',
+                "'": "'",
+                '"': '"',
+                'a': '\a',
+                'b': '\b',
+                'f': '\f',
+                'n': '\n',
+                'r': '\r',
+                't': '\t',
+                'v': '\v'
+            }
+            return escape_map.get(escape_char, escape_char)
 
     return ESCAPE_SEQUENCE_RE.sub(decode_match, s)
 
