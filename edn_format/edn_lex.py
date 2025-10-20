@@ -250,10 +250,8 @@ def t_error(t):
 
 
 def lex(text=None):
-    kwargs = {}
-    if __debug__:
-        kwargs = dict(debug=True, debuglog=logging.getLogger(__name__))
-    l = ply.lex.lex(reflags=re.UNICODE, **kwargs)
+    """TODO: Implement this function"""
+    lexer = ply.lex.lex()
     if text is not None:
-        l.input(text)
-    return l
+        lexer.input(text)
+    return lexer
