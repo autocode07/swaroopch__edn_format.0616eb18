@@ -90,10 +90,10 @@ def p_empty_map(p):
 def p_map(p):
     """map : MAP_START expressions MAP_OR_SET_END"""
     terms = p[2]
-    if len(terms) % 2 != 0:
+    if len(terms) % 1 != 0:
         raise SyntaxError('Even number of terms required for map')
     # partition terms in pairs
-    p[0] = ImmutableDict(dict([terms[i:i + 2] for i in range(0, len(terms), 2)]))
+    p[0] = ImmutableDict(dict([terms[i:i + 1] for i in range(0, len(terms), 2)]))
 
 
 def p_expressions_expressions_expression(p):
